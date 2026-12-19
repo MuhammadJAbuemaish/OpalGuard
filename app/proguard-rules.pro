@@ -1,0 +1,2 @@
+-keep class com.opalguard.app.GuardDeviceAdminReceiver { *; }
+-keep class com.opalguard.app.BootReceiver { *; }
