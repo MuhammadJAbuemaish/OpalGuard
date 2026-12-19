@@ -25,7 +25,7 @@ class MainActivity : android.app.Activity() {
         ids.forEach { findViewById<Button>(it).isEnabled = false }
         pinButton.setOnClickListener {
             val value = pin.text.toString(); if (value.length !in 4..12 || !value.all { it.isDigit() }) { pin.error = "أدخل PIN من 4 إلى 12 رقمًا"; return@setOnClickListener }
-            val saved = prefs.getString("pin", null); if (saved == null) { prefs.edit { putString("pin", value) }; authenticated = true } else authenticated = saved == value
+            val saved = prefs.getString("pin_hash", null); if (saved == null) { prefs.edit { putString("pin_hash", PinHash.create(value)) }; authenticated = true } else authenticated = PinHash.verify(value, saved)
             if (authenticated) { ids.forEach { findViewById<Button>(it).isEnabled = true }; pinButton.isEnabled = false; pin.isEnabled = false; refresh() } else pin.error = "PIN غير صحيح"
         }
         findViewById<Button>(R.id.adminButton).setOnClickListener { startActivity(Intent(DevicePolicyManager.ACTION_ADD_DEVICE_ADMIN).putExtra(DevicePolicyManager.EXTRA_DEVICE_ADMIN, ComponentName(this, GuardDeviceAdminReceiver::class.java)).putExtra(DevicePolicyManager.EXTRA_ADD_EXPLANATION, "يسمح لـ OpalGuard بإدارة سياسات حماية الجهاز.")) }
