@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="match_parent" android:background="#101318" android:fillViewport="true"><LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="24dp">
+<TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="OpalGuard" android:textColor="#FFFFFF" android:textSize="28sp" android:textStyle="bold"/>
+<TextView android:id="@+id/statusText" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="20dp" android:textColor="#D7DEE8" android:textSize="16sp"/>
+<EditText android:id="@+id/pinInput" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="18dp" android:hint="PIN" android:inputType="numberPassword" android:maxLength="12" android:textColor="#FFFFFF" android:textColorHint="#8B95A5"/>
+<Button android:id="@+id/pinButton" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="تأكيد PIN / تعيين PIN"/>
+<Button android:id="@+id/adminButton" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="تفعيل مسؤول الجهاز"/>
+<Button android:id="@+id/lock24Button" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="قفل لمدة 24 ساعة"/>
+<Button android:id="@+id/lock7Button" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="قفل لمدة 7 أيام"/>
+<Button android:id="@+id/lock30Button" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="قفل لمدة 30 يومًا"/>
+<Button android:id="@+id/lockForeverButton" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="قفل دائم"/>
+<Button android:id="@+id/unlockButton" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="إلغاء القفل بعد انتهاء المدة"/>
+</LinearLayout></ScrollView>
